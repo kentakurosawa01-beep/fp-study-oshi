@@ -152,7 +152,7 @@ def run(browser, name, opts):
     assert text('#done') == '0 / 120問'
     # 問題データが読めないときは案内を出す
     assert not problems, problems
-    assert not [u for u in external if u != 'about:blank'], external
+    assert not [u for u in external if u != 'about:blank' and not u.startswith('https://www.youtube-nocookie.com/embed/')], external
     page.route('**/tax.json', lambda r: r.abort()); page.reload(); page.wait_for_selector('.warn')
     ctx.close(); print('OK', name)
 

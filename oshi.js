@@ -41,7 +41,7 @@ const Oshi = (() => {
   };
   const write = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } };
   // 使うのは on だけ。以前の版で保存された name・footer・写真は、残っていればそのまま使う
-  const set = { on: false, ...read(SET_KEY, {}) };
+  const set = { on: true, ...read(SET_KEY, {}) };
   const rule = key => REWARDS.find(r => r.key === key) || {};
 
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };

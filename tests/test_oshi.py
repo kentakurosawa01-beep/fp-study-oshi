@@ -47,13 +47,18 @@ def run(browser, name, opts):
             if i < n - 1: page.click('#next')
     history = lambda ids: {'answers': {i: {'n': 1, 'c': 1, 'last': True} for i in ids}, 'exams': [], 'exam': None}
 
-    # 初期状態はOFF：推し活の要素も外部通信も保存もない
+    # 初めて開いた端末では、何も操作しなくても推し活が表示される
+    home(); page.wait_for_selector('#oshi-top iframe'); page.wait_for_selector('#news')
+    assert get(SET) is None and page.get_by_label('推し活モード').is_checked()
+    put(SET, {'on': False}); page.goto('about:blank'); external.clear()
+
+    # OFF：推し活の要素も外部通信もない
     home(); old = history(list(QS)[:43]); old['exams'] = [{'at': 1, 'ids': [], 'picks': [], 'score': {}, 'correct': 40, 'total': 60, 'pass': True}]
     put(KEY, old); home(); switch = page.get_by_label('推し活モード')
     assert text('#done') == '43 / 120問' and not switch.is_checked()
     assert page.locator('#oshi-top, #news, .cheer, iframe').count() == 0 and row('公式情報').count() == 0
     drill(1, True); page.click('#next'); home()
-    assert get(DAY) is None and get(SET) is None and not external, 'OFFなのに動いている'
+    assert get(DAY) is None and get(SET) == {'on': False} and not external, 'OFFなのに動いている'
     put(KEY, old); shot('0-off')
 
     # スイッチ1つで全部が有効になる。入力欄や設定画面はない
@@ -130,7 +135,7 @@ def run(browser, name, opts):
     home(); assert not switch.is_checked() and get(KEY) == before and get(SET)['name'] == '$&<i>' and page.evaluate('document.body.className') == ''
     # 別の利用者（別ブラウザ）には影響しない
     other = browser.new_context(**opts); p2 = other.new_page(); p2.goto(URL); p2.wait_for_selector('#done')
-    assert p2.locator('#oshi-top').count() == 0 and p2.locator('#done').text_content() == '0 / 120問'
+    assert p2.locator('#oshi-top').count() == 1 and p2.locator('#made').count() == 0 and p2.locator('#done').text_content() == '0 / 120問'
     assert not sent, sent
     assert not problems, problems
     assert all('youtube-nocookie.com/embed/' in u for u in external), external
