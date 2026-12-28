@@ -20,7 +20,7 @@ python3 -m http.server 8000
 
 1. GitHubに公開リポジトリ（例：`fp-study`）を作り、このフォルダの中身をpushする。
 2. リポジトリの Settings → Pages で、Source を「Deploy from a branch」、Branch を `main` の `/(root)` にして保存する。
-3. 数分後に `https://<ユーザー名>.github.io/fp-study/` で開ける。
+3. 数分後に `https://<ユーザー名>.github.io/fp-study-oshi/` で開ける。
 
 URLを知っていれば誰でも開けます。検索結果に出ないよう `noindex` を指定しています。ほかの静的ホスティングでも、このフォルダをそのまま置けば動きます（ビルド不要）。
 
